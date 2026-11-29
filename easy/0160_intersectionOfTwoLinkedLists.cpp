@@ -12,23 +12,24 @@ public:
         ListNode* i = headA;
         ListNode* j = headB;
         
-        while(i->next != NULL || j->next != NULL) {
-            if(i->next == NULL) {
-                i = headA;
-                j=j->next;
-                continue;
-            }
-            if(j->next == NULL) {
-                j = headB;
-                i=i->next;
-                continue;
-            }
-            if(i==j) {
-                return i;
-            }
-            i=i->next;
-            j=j->next;
+        if(i == NULL || j==NULL) {
+            return 0;
         }
-        return 0;
+
+        while(i != j) {
+            if(i == NULL) {
+                i = headB;
+            }
+            else {
+                i=i->next;
+            }
+            if(j == NULL) {
+                j = headA;
+            }
+            else {
+                j=j->next;
+            }
+        }
+        return i;
     }
 };
