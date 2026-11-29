@@ -10,27 +10,20 @@ class Solution {
 public:
     bool hasCycle(ListNode* head) {
 
-        ListNode* slow = head;
-        ListNode* fast = head;
-        if (head == NULL) {
+        if(head == NULL || head->next == NULL) {
             return false;
         }
-        while (fast->next != NULL) {
-            if (fast->next == slow) {
-                return true;
-            } else {
-                if (fast->next->next != NULL) {
-                    if (fast->next->next == slow) {
-                        return true;
-                    }
-                    fast = fast->next->next;
-                    slow = slow->next;
-                }
-                else {
-                    return false;
-                }
+
+        ListNode* slow = head;
+        ListNode* fast = head -> next;
+
+        while(fast != slow) {
+            if(fast->next == NULL || fast->next->next == NULL) {
+                return false;
             }
+            fast = fast -> next -> next;
+            slow = slow -> next;
         }
-        return false;
+        return true;
     }
 };
