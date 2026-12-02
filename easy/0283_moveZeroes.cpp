@@ -10,7 +10,7 @@ public:
                 nums[i] = temp;
                 i++;
             }
-            else if (nums[j] == 0 && nums[i] != 0) {
+            else if (nums[i] != 0) {
                 i++;
             }
         }
