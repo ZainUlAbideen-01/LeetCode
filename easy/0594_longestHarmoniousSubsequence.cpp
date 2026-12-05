@@ -7,17 +7,15 @@ public:
 
         sort(nums.begin(), nums.end());
 
-        if(nums.size() == 1) {
-            return 0;
-        }
-
         while (left < nums.size() && right < nums.size()) {
-            if(nums[right]-nums[left] > 1 || nums[right]-nums[left] == 0) {
+            if (nums[right] - nums[left] > 1) {
                 left++;
             }
             else {
+                if (nums[right] - nums[left] == 1) {
+                    ans = max(ans, right - left + 1);
+                }
                 right++;
-                ans = max(ans, right - left);
             }
         }
 
