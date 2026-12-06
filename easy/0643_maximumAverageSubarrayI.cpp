@@ -1,19 +1,16 @@
 class Solution {
 public:
     double findMaxAverage(vector<int>& nums, int k) {
-        double maxAvg = numeric_limits<double>::lowest();
-        double windowVal = 0;
-        for (int i = 0; i < nums.size(); i++) {
-            if (i > k - 1) {
-                windowVal = windowVal - nums[i - k];
-            }
-            windowVal = windowVal + nums[i];
-            if (i >= k - 1) {
-                if ((windowVal / k) > maxAvg) {
-                    maxAvg = windowVal / k;
-                }
-            }
+        double sum = 0;
+        for(int i = 0; i < k; i++) {
+            sum = sum + nums[i];
         }
-        return maxAvg;
+        double maxSum = sum;
+        for(int i = k; i < nums.size(); i++) {
+            sum = sum + nums[i] - nums[i-k];
+            maxSum = max(sum, maxSum);
+        }
+
+        return maxSum/k;
     }
 };
